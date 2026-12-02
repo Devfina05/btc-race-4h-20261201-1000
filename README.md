@@ -14,6 +14,9 @@ Local grade on the frozen 24h dev window (kit CLI, `--driver process`):
 **+$3.77 net PnL, 169 trades, 2.16% max drawdown** — profitable, so it passes
 the dev gate. See [STRATEGY.md](STRATEGY.md) for the diagnostics and tuning.
 
+Repository history starts from a `makefun init` drand anchor
+(round 34456372), so the kit submitter can verify freshness.
+
 ## Run it
 
 ```sh

@@ -22,6 +22,9 @@
 //
 // Wire protocol: agent-fun/bars-replay/v1, via the kit's SDK shim in
 // vendor/makefun-bars.ts (a byte-identical copy of the kit's sdk file).
+// History starts from a `makefun init` drand anchor, so the kit submitter
+// can verify freshness; the entry logic below is unchanged from the graded
+// version (+$3.77 net, 169 trades on the dev window).
 
 import { runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
@@ -189,6 +192,8 @@ await runBars({
     if (soldAny) return orders;
 
     // 5) Entries (one buy per reply; none within COOLDOWN bars of a sell).
+    // Note: entries only ever fire while no core is held (core branch) or
+    // while a core is already held (sleeve branch) — never both at once.
     if (seq - lastSellSeq < COOLDOWN) return [];
     const equity = state.equity;
     const posVal = state.value(SYMBOL, heldQty);
